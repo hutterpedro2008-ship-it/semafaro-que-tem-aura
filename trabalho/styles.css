@@ -1,0 +1,118 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+    color: #f4f7fd;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(255,255,255,0.12), transparent 25%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.08), transparent 20%);
+    pointer-events: none;
+}
+
+.calculator,
+.semaforo {
+    width: min(420px, calc(100% - 40px));
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(12px);
+    margin: 16px;
+}
+
+.calculator {
+    max-width: 420px;
+}
+
+.calculator label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: #dfe4ff;
+}
+
+.calculator input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f4f7fd;
+    font-size: 1rem;
+    margin-bottom: 18px;
+}
+
+.calculator button {
+    width: 100%;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 14px;
+    background: #5a8dee;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.calculator button:hover {
+    background: #4170d5;
+    transform: translateY(-1px);
+}
+
+#result {
+    margin-top: 18px;
+    min-height: 24px;
+    font-size: 1.1rem;
+    color: #ffeb7a;
+}
+
+.semaforo {
+    display: grid;
+    gap: 20px;
+    text-align: center;
+}
+
+.semaforo h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.semaforo p {
+    margin: 0;
+    color: rgba(244, 247, 253, 0.75);
+}
+
+.semaforo .luz {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #555;
+    margin: 0 auto;
+    transition: background 0.35s ease;
+    box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.25);
+}
+
+@media (min-width: 860px) {
+    body {
+        flex-direction: row;
+    }
+
+    .calculator,
+    .semaforo {
+        margin: 24px;
+    }
+}
